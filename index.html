@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт по сделкам бота volt</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+       background: #ffffff; color: #14181d; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 22px 36px; }
+.kicker { color: #0aa873; font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+        border-bottom: 1px solid #eceef0; padding-bottom: 18px; }
+h1 { font-size: 30px; margin: 6px 0 4px; letter-spacing: -.01em; }
+.sub { color: #7a828c; font-size: 14px; }
+.period { border: 1px solid #e3e6e9; border-radius: 12px; padding: 10px 18px; text-align: right;
+          background: #fbfcfc; white-space: nowrap; }
+.period .plabel { font-size: 11px; color: #8a929b; letter-spacing: .12em; }
+.period .pval { font-size: 19px; font-weight: 800; margin-top: 2px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.card { background: #f8f9fa; border: 1px solid #e7eaec; border-radius: 14px; padding: 16px 18px; }
+.kpi .klabel { font-size: 12px; color: #6d757f; letter-spacing: .08em; font-weight: 600; }
+.kpi .kval { font-size: 36px; font-weight: 800; margin: 8px 0 6px; }
+.kpi .kcap { font-size: 13px; color: #6d757f; line-height: 1.35; }
+.kpi.hl { background: #e9f9f1; border-color: #c2ecd8; }
+.kpi.hl .kval { color: #0aa873; }
+.panels { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-bottom: 14px; }
+.ptitle { font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+.phead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.pnote { color: #8a929b; font-size: 12px; font-weight: 400; }
+.bar-row { display: grid; grid-template-columns: 118px 1fr 108px; align-items: center; gap: 12px;
+           font-size: 14px; margin: 10px 0; }
+.bar-track { background: #e9edf0; border-radius: 6px; height: 11px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-val .pct { color: #0aa873; font-weight: 700; margin-left: 6px; }
+.stat-row { display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #eef0f2;
+            border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.stat-row .sv { margin-left: auto; font-variant-numeric: tabular-nums; }
+.stat-row .sv .pct { color: #0aa873; font-weight: 700; margin-left: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 12px; color: #8a929b; letter-spacing: .1em; font-weight: 600;
+     padding: 6px 8px; }
+td { padding: 11px 8px; border-top: 1px solid #eef0f2; font-variant-numeric: tabular-nums; }
+.sym { font-weight: 800; }
+.pill { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+.pill .dot { display: inline-block; margin-right: 6px; }
+.pill.open { background: #e9f9f1; color: #0a7d55; }
+.pill.closed { background: #eef1f5; color: #5b6672; }
+.pill.error { background: #fdeeee; color: #c0392b; }
+.pill.pending { background: #fdf6e0; color: #9a7b0a; }
+.tp { display: inline-block; border-radius: 7px; padding: 2px 9px; font-size: 12px; font-weight: 700;
+      border: 1px solid #dde2e6; color: #9aa3ab; background: #ffffff; margin-right: 5px; }
+.tp.done1 { background: #d9f4e7; color: #0a7d55; border-color: #bfe9d6; }
+.tp.done2 { background: #dcf3fd; color: #0b84b4; border-color: #bde7f8; }
+.tp.done3 { background: #efe8fd; color: #7c4dff; border-color: #ddd0fc; }
+.empty { padding: 26px 8px; color: #8a929b; font-size: 15px; }
+.source { display: flex; justify-content: space-between; gap: 16px; background: #f8f9fa;
+          border: 1px solid #e7eaec; border-radius: 12px; padding: 13px 18px; font-size: 13px;
+          color: #3c454f; margin-top: 14px; }
+.source .src { color: #6d757f; text-align: right; }
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .panels { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">● VOLT · ИСПОЛНИТЕЛЬ СДЕЛОК</div>
+<div class="head"><div><h1>Отчёт по сделкам бота</h1>
+<div class="sub">Сделки исполнителя по сигналам · маржа 1% · плечо 5x</div></div>
+<div class="period"><div class="plabel">ПЕРИОД (МСК)</div><div class="pval">11 декабря 2026</div></div></div>
+<div class="kpis"><div class="card kpi hl"><div class="klabel">ВЗЯЛИ ТП1</div><div class="kval">0%</div><div class="kcap">0 из 1 сделок дошли до ТП1</div></div><div class="card kpi"><div class="klabel">СДЕЛОК ВСЕГО</div><div class="kval">1</div><div class="kcap">всего в базе исполнителя</div></div><div class="card kpi"><div class="klabel">ОТКРЫТО</div><div class="kval">0</div><div class="kcap">позиций в работе сейчас</div></div><div class="card kpi"><div class="klabel">ЗАКРЫТО</div><div class="kval">1</div><div class="kcap">завершённых сделок</div></div></div>
+<div class="panels">
+<div class="card"><div class="phead"><div class="ptitle">ОТРАБОТКА ПО ТЕЙКАМ</div>
+<div class="pnote">1 сделок в расчёт</div></div><div class="bar-row"><div>ТП1 (−3%)</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:#12b981"></div></div><div class="bar-val">0 / 1<span class="pct">0%</span></div></div><div class="bar-row"><div>ТП2 (−5%)</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:#25b2e8"></div></div><div class="bar-val">0 / 1<span class="pct">0%</span></div></div><div class="bar-row"><div>ТП3 (−10%)</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:#9a6bf2"></div></div><div class="bar-val">0 / 1<span class="pct">0%</span></div></div><div class="bar-row"><div>Без тейка / Стоп</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:#c3cad1"></div></div><div class="bar-val">0 / 1<span class="pct">0%</span></div></div></div>
+<div class="card"><div class="phead"><div class="ptitle">РАЗБИВКА ПО СТАТУСАМ</div>
+<div class="pnote">сделок / всего</div></div><div class="stat-row"><span class="dot" style="background:#12b981"></span>Открыто<span class="sv">0 / 1<span class="pct">0%</span></span></div><div class="stat-row"><span class="dot" style="background:#8a929b"></span>Закрыто<span class="sv">1 / 1<span class="pct">100%</span></span></div><div class="stat-row"><span class="dot" style="background:#e74c3c"></span>Ошибки<span class="sv">0 / 1<span class="pct">0%</span></span></div></div>
+</div>
+<div class="card"><div class="phead"><div class="ptitle">ВСЕ СДЕЛКИ</div>
+<div class="pnote">Хронология по МСК · итоги по ступеням ТП</div></div>
+<table><tr><th>ВРЕМЯ</th><th>МОНЕТА</th><th>СТАТУС</th><th>ВХОД</th><th>ТЕЙКИ</th></tr><tr><td>01:17</td><td class="sym">BTC</td><td><span class="pill closed"><span class="dot" style="background:#8a929b"></span>LONG · Закрыта</span></td><td>47394.1</td><td><span class="tp todo">ТП1</span><span class="tp todo">ТП2</span><span class="tp todo">ТП3</span></td></tr></table></div>
+<div class="source"><div><b>Воронка:</b> всего 1 · открыто 0 · закрыто 1 · ошибки 0</div>
+<div class="src">Источник: <b>state.db</b> · volt executor</div></div>
+</div></body></html>
